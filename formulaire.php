@@ -2,11 +2,17 @@
 $nom = "";
 $prenom = "";
 $id_permanent = "";
+$message = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $nom = $_POST["nom"];
-    $prenom = $_POST["prenom"];
-    $id_permanent = $_POST["id_permanent"];
+    $nom = trim($_POST["nom"] ?? "");
+    $prenom = trim($_POST["prenom"] ?? "");
+    $id_permanent = trim($_POST["id_permanent"] ?? "");
+
+    $message = "Succès ! Nom : " . htmlspecialchars($nom) .
+        " - Prénom : " . htmlspecialchars($prenom) .
+        " - ID Permanent : " . htmlspecialchars($id_permanent) .
+        " - Vous êtes enregistré.";
 }
 ?>
 
@@ -20,21 +26,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
     <form action="#" method="POST">
         <label>Nom :</label>
-        <input type="text" name="nom" required value="<?php echo $nom; ?>"><br><br>
+        <input type="text" name="nom" required value="<?= htmlspecialchars($nom) ?>"><br><br>
         <label>Prénom :</label>
-        <input type="text" name="prenom" required value="<?php echo $prenom; ?>"><br><br>
+        <input type="text" name="prenom" required value="<?= htmlspecialchars($prenom) ?>"><br><br>
         <label>ID Permanent :</label>
-        <input type="text" name="id_permanent" required value="<?php echo $id_permanent; ?>"><br><br>
+        <input type="text" name="id_permanent" required value="<?= htmlspecialchars($id_permanent) ?>"><br><br>
 
         <input type="submit" value="Envoyer">
-
-
-
-
-
-
-
-
+        <?php if ($message !== ""): ?>
+            <p><?= $message ?></p>
+        <?php endif; ?>
     </form>
 </body>
 </html>
