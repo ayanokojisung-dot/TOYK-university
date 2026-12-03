@@ -3,212 +3,526 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Université TOYK — Informations</title>
-  <meta name="description" content="Informations et actualités de l'université TOYK">
+  <title>Université TOYK — Informations et filières</title>
+  <meta name="description" content="Informations, événements et filières de l’université TOYK.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="university-site" data-tsd-source="/src/routes/index.tsx:34:10">
 
-  <header id="entete">
-    <a href="#accueil" class="logo">
-        <img id="logo-univ" src="images/logo-toyk.png" alt="Logo de l'université TOYK">
-      <span>Université TOYK</span>
-    </a>
+    <header id="entete" data-tsd-source="/src/routes/index.tsx:35:5">
+      <a href="#accueil" class="logo" data-tsd-source="/src/routes/index.tsx:36:7">
+        <span class="logo-image" data-tsd-source="/src/routes/index.tsx:36:43">
+          <img id="logo-univ" src="images/logo%20toyk%20vert.png" alt="Logo de l’université TOYK" data-tsd-source="/src/routes/index.tsx:36:72">
+        </span>
+        <span data-tsd-source="/src/routes/index.tsx:36:148">Université <strong data-tsd-source="/src/routes/index.tsx:36:165">TOYK</strong></span>
+      </a>
+      <nav id="menu" aria-label="Navigation principale" class="" data-tsd-source="/src/routes/index.tsx:37:7">
+        <ul data-tsd-source="/src/routes/index.tsx:38:9">
+          <li data-tsd-source="/src/routes/index.tsx:38:121"><a href="#informations" data-tsd-source="/src/routes/index.tsx:38:134">Informations</a></li>
+          <li data-tsd-source="/src/routes/index.tsx:38:121"><a href="#filieres" data-tsd-source="/src/routes/index.tsx:38:134">Filières</a></li>
+          <li data-tsd-source="/src/routes/index.tsx:38:121"><a href="#contact" data-tsd-source="/src/routes/index.tsx:38:134">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="header-contact" href="tel:+2250702084704" data-tsd-source="/src/routes/index.tsx:40:7">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:40:63">
+          <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+        </svg>
+        +225 07 02 08 47 04
+      </a>
+      <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" data-tsd-source="/src/routes/index.tsx:41:7">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:41:211">
+          <path d="M4 5h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 19h16"></path>
+        </svg>
+      </button>
+    </header>
 
-    <nav id="menu" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#informations">Informations</a></li>
-        <li><a href="#filieres">Filières</a></li>
-      </ul>
-    </nav>
-
-    <div id="zone-connexion">
-      <span id="infos-utilisateur">Bonjour, <strong id="nom-utilisateur">Utilisateur</strong></span>
-      <a href="logout.php" id="btn-deconnexion">Déconnexion</a>
-    </div>
-  </header>
-
-  <main>
-
-    <section id="accueil">
-      <h1 id="nom-univ">Université TOYK</h1>
-      <p id="slogan-univ">Retrouvez ici toutes les informations publiées par l'université.</p>
-    </section>
+    <main data-tsd-source="/src/routes/index.tsx:43:5">
 
 
-        <section id="a-la-une">
-      <h2>À la une</h2>
-      <article class="info-une">
-        <figure>
-          <img id="une-image" src="images/Modern Tech Expo 2026 Poster Design _ Glassmorphism & Gradient Aesthetic (1).jpg" alt="Affiche de la Tech Expo 2026">
-        </figure>
-        <div class="info-une-texte">
-          <span id="une-type" class="etiquette">Exposition</span>
-          <time id="une-date" datetime="2026-04-28">28 et 29 avril 2026</time>
-          <h3 id="une-titre">Tech Expo 2026</h3>
-          <p id="une-description">Deux jours d'exposition technologique avec plus de 8 projets présentés et plus de 300 personnes attendues.</p>
-          <p id="une-lieu">Lieu : salle de conférence</p>
+      <!-- la section de ma hero  -->
+      <section id="accueil" data-tsd-source="/src/routes/index.tsx:44:7">
+        <img id="img-accueil" src="images/hero.jpg" alt="Vue du campus universitaire" data-tsd-source="/src/routes/index.tsx:45:9">
+        <div id="accueil-contenu" data-tsd-source="/src/routes/index.tsx:46:9">
+          <span class="surtitre" data-tsd-source="/src/routes/index.tsx:47:11">LE SAVOIR. L’AVENIR. VOUS.</span>
+          <div id="accueil-bas" data-tsd-source="/src/routes/index.tsx:48:11">
+            <div data-tsd-source="/src/routes/index.tsx:48:33">
+              <span class="hero-welcome" data-tsd-source="/src/routes/index.tsx:48:38">Bienvenue à l’université</span>
+              <h1 id="nom-univ" data-tsd-source="/src/routes/index.tsx:48:100">Université TOYK</h1>
+            </div>
+            <div class="hero-actions" data-tsd-source="/src/routes/index.tsx:48:144">
+              <p id="slogan-univ" data-tsd-source="/src/routes/index.tsx:48:174">Retrouvez ici toutes les informations publiées par l’université.</p>
+              <div id="accueil-boutons" data-tsd-source="/src/routes/index.tsx:48:262">
+                <a href="#informations" data-tsd-source="/src/routes/index.tsx:48:336" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 bouton bouton-plein">
+                  <span class="arrow-disc" data-tsd-source="/src/routes/index.tsx:48:360">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:48:389">
+                      <path d="M7 7h10v10"></path>
+                      <path d="M7 17 17 7"></path>
+                    </svg>
+                  </span>
+                  Voir les informations
+                </a>
+                <a href="#filieres" class="hero-secondary" data-tsd-source="/src/routes/index.tsx:48:446">
+                  Découvrir les filières
+                  <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:48:516">
+                    <path d="M7 7h10v10"></path>
+                    <path d="M7 17 17 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </article>
-    </section>
+      </section>
+
+
+      <!-- section a la une -->
+
+      <section id="a-la-une" data-tsd-source="/src/routes/index.tsx:54:7">
+        <div class="section-shell" data-tsd-source="/src/routes/index.tsx:55:9">
+          <article class="info-une" data-tsd-source="/src/routes/index.tsx:55:40">
+            <figure data-tsd-source="/src/routes/index.tsx:56:11">
+              <img id="une-image" src="images/tech-expo-2026.jpg" alt="Affiche du Salon des technologies 2026" loading="lazy" data-tsd-source="/src/routes/index.tsx:56:19">
+            </figure>
+            <div class="info-une-texte" data-tsd-source="/src/routes/index.tsx:57:11">
+              <h2 class="surtitre" data-tsd-source="/src/routes/index.tsx:57:43">À LA UNE</h2>
+              <div class="event-meta" data-tsd-source="/src/routes/index.tsx:57:81">
+                <span id="une-type" class="etiquette" data-tsd-source="/src/routes/index.tsx:57:109">Exposition</span>
+                <time id="une-date" datetime="2026-04-28" data-tsd-source="/src/routes/index.tsx:57:168">28 et 29 avril 2026</time>
+              </div>
+              <h3 id="une-titre" data-tsd-source="/src/routes/index.tsx:57:242">Salon des technologies<br data-tsd-source="/src/routes/index.tsx:57:270">2026<span class="title-dot" data-tsd-source="/src/routes/index.tsx:57:279">.</span></h3>
+              <p id="une-description" data-tsd-source="/src/routes/index.tsx:57:320">Deux jours d’exposition technologique avec plus de 8 projets présentés et plus de 300 personnes attendues.</p>
+              <p id="une-lieu" data-tsd-source="/src/routes/index.tsx:57:454">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:57:471">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Salle de conférence
+              </p>
+              <a class="text-link" href="#informations" data-tsd-source="/src/routes/index.tsx:57:514">
+                Découvrir l’événement
+                <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:57:582">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <div class="event-stats" data-tsd-source="/src/routes/index.tsx:57:611">
+                <div data-tsd-source="/src/routes/index.tsx:57:640">
+                  <strong data-tsd-source="/src/routes/index.tsx:57:645">8<span data-tsd-source="/src/routes/index.tsx:57:654">+</span></strong>
+                  <p data-tsd-source="/src/routes/index.tsx:57:677">Projets présentés</p>
+                </div>
+                <div data-tsd-source="/src/routes/index.tsx:57:707">
+                  <strong data-tsd-source="/src/routes/index.tsx:57:712">300<span data-tsd-source="/src/routes/index.tsx:57:723">+</span></strong>
+                  <p data-tsd-source="/src/routes/index.tsx:57:746">Personnes attendues</p>
+                </div>
+              </div>
+            </div>
+          </article>
+          <div class="section-signature" data-tsd-source="/src/routes/index.tsx:58:19">
+            <span data-tsd-source="/src/routes/index.tsx:58:54">APPRENDRE</span>
+            <span data-tsd-source="/src/routes/index.tsx:58:76">EXPLORER</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:58:97">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+              <path d="M22 10v6"></path>
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+            </svg>
+            <span data-tsd-source="/src/routes/index.tsx:58:132">INNOVER</span>
+            <span data-tsd-source="/src/routes/index.tsx:58:152">CONSTRUIRE</span>
+          </div>
+        </div>
+      </section>
+
+
+
+      <!-- section  des informations -->
+      <section id="informations" class="section-shell" data-tsd-source="/src/routes/index.tsx:61:7">
+        <div class="section-heading" data-tsd-source="/src/routes/index.tsx:61:60">
+          <div data-tsd-source="/src/routes/index.tsx:61:93">
+            <span class="surtitre" data-tsd-source="/src/routes/index.tsx:61:98">LA VIE DU CAMPUS</span>
+            <h2 data-tsd-source="/src/routes/index.tsx:61:148">Informations de l’université</h2>
+          </div>
+          <span class="section-count" data-tsd-source="/src/routes/index.tsx:61:191">03 événements</span>
+        </div>
+        <div id="liste-informations" data-tsd-source="/src/routes/index.tsx:62:9">
+
+          <article class="carte-info" data-type="conference" data-tsd-source="/src/routes/index.tsx:62:64">
+            <figure data-tsd-source="/src/routes/index.tsx:62:134">
+              <img src="images/edtech-summit-2026.jpg" alt="Affiche du Sommet EdTech 2026" loading="lazy">
+            </figure>
+            <div class="card-content" data-tsd-source="/src/routes/index.tsx:62:431">
+              <div class="event-meta" data-tsd-source="/src/routes/index.tsx:62:461">
+                <span class="etiquette" data-tsd-source="/src/routes/index.tsx:62:489">Conférence</span>
+                <time datetime="2026-08-24" data-tsd-source="/src/routes/index.tsx:62:536">24 août 2026</time>
+              </div>
+              <h3 data-tsd-source="/src/routes/index.tsx:62:591">Sommet EdTech 2026</h3>
+              <p data-tsd-source="/src/routes/index.tsx:62:612">Repenser le contexte de l’EdTech : une journée de conférences avec quatre intervenants, de 9 h à 17 h.</p>
+              <p class="lieu" data-tsd-source="/src/routes/index.tsx:62:637">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:657">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <!-- -->Auditorium Wyatt
+              </p>
+              <a class="text-link" href="#details-conference" data-tsd-source="/src/routes/index.tsx:62:692">
+                Voir les détails
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:765">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <details id="details-conference" data-tsd-source="/src/routes/index.tsx:62:794">
+                <summary data-tsd-source="/src/routes/index.tsx:62:831">Programme et lieu</summary>
+                <p data-tsd-source="/src/routes/index.tsx:62:867">Repenser le contexte de l’EdTech : une journée de conférences avec quatre intervenants, de 9 h à 17 h.</p>
+                <p data-tsd-source="/src/routes/index.tsx:62:892">24 août 2026<!-- --> · <!-- -->Auditorium Wyatt</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="carte-info" data-type="exposition" data-tsd-source="/src/routes/index.tsx:62:64">
+            <figure data-tsd-source="/src/routes/index.tsx:62:134">
+              <img src="images/tech-expo-2026.jpg" alt="Affiche du Salon des technologies 2026" loading="lazy">
+            </figure>
+            <div class="card-content" data-tsd-source="/src/routes/index.tsx:62:431">
+              <div class="event-meta" data-tsd-source="/src/routes/index.tsx:62:461">
+                <span class="etiquette" data-tsd-source="/src/routes/index.tsx:62:489">Exposition</span>
+                <time datetime="2026-04-28" data-tsd-source="/src/routes/index.tsx:62:536">28 et 29 avril 2026</time>
+              </div>
+              <h3 data-tsd-source="/src/routes/index.tsx:62:591">Salon des technologies 2026</h3>
+              <p data-tsd-source="/src/routes/index.tsx:62:612">Deux jours d’exposition technologique avec plus de 8 projets présentés.</p>
+              <p class="lieu" data-tsd-source="/src/routes/index.tsx:62:637">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:657">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <!-- -->salle de conférence
+              </p>
+              <a class="text-link" href="#details-exposition" data-tsd-source="/src/routes/index.tsx:62:692">
+                Voir les détails
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:765">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <details id="details-exposition" data-tsd-source="/src/routes/index.tsx:62:794">
+                <summary data-tsd-source="/src/routes/index.tsx:62:831">Programme et lieu</summary>
+                <p data-tsd-source="/src/routes/index.tsx:62:867">Deux jours d’exposition technologique avec plus de 8 projets présentés.</p>
+                <p data-tsd-source="/src/routes/index.tsx:62:892">28 et 29 avril 2026<!-- --> · <!-- -->salle de conférence</p>
+              </details>
+            </div>
+          </article>
+
+          <article class="carte-info" data-type="hackathon" data-tsd-source="/src/routes/index.tsx:62:64">
+            <figure data-tsd-source="/src/routes/index.tsx:62:134">
+              <img src="images/math-hackathon.jpg" alt="Affiche du Hackathon de mathématiques" loading="lazy">
+            </figure>
+            <div class="card-content" data-tsd-source="/src/routes/index.tsx:62:431">
+              <div class="event-meta" data-tsd-source="/src/routes/index.tsx:62:461">
+                <span class="etiquette" data-tsd-source="/src/routes/index.tsx:62:489">Hackathon</span>
+                <time datetime="2025-08-06" data-tsd-source="/src/routes/index.tsx:62:536">6 août 2025</time>
+              </div>
+              <h3 data-tsd-source="/src/routes/index.tsx:62:591">Hackathon de mathématiques</h3>
+              <p data-tsd-source="/src/routes/index.tsx:62:612">Un concours de mathématiques en ligne ouvert à tous, avec un prix de 10k pour le gagnant.</p>
+              <p class="lieu" data-tsd-source="/src/routes/index.tsx:62:637">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:657">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <!-- -->en ligne
+              </p>
+              <a class="text-link" href="#details-hackathon" data-tsd-source="/src/routes/index.tsx:62:692">
+                Voir les détails
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:62:765">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+              <details id="details-hackathon" data-tsd-source="/src/routes/index.tsx:62:794">
+                <summary data-tsd-source="/src/routes/index.tsx:62:831">Programme et lieu</summary>
+                <p data-tsd-source="/src/routes/index.tsx:62:867">Un concours de mathématiques en ligne ouvert à tous, avec un prix de 10k pour le gagnant.</p>
+                <p data-tsd-source="/src/routes/index.tsx:62:892">6 août 2025<!-- --> · <!-- -->en ligne</p>
+              </details>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+
+
+      <!-- section des filières -->
+      <section id="filieres" data-tsd-source="/src/routes/index.tsx:65:7">
+        <div class="section-shell" data-tsd-source="/src/routes/index.tsx:65:30">
+          <div class="section-heading" data-tsd-source="/src/routes/index.tsx:65:61">
+            <div data-tsd-source="/src/routes/index.tsx:65:94">
+              <span class="surtitre" data-tsd-source="/src/routes/index.tsx:65:99">LES DOMAINES D’ÉTUDES</span>
+              <h2 data-tsd-source="/src/routes/index.tsx:65:154">Un avenir à votre image.</h2>
+              <p id="intro-filieres" data-tsd-source="/src/routes/index.tsx:65:187">Découvrez les filières proposées par l’université TOYK.</p>
+            </div>
+            <a class="text-link" href="#contact" data-tsd-source="/src/routes/index.tsx:65:275">
+              Nous contacter
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:331">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </a>
+          </div>
+          <div id="liste-filieres" data-tsd-source="/src/routes/index.tsx:65:366">
+
+            <article class="carte-filiere" data-niveau="licence" data-tsd-source="/src/routes/index.tsx:65:416">
+              <img class="filiere-photo" src="images/filiere-informatique.jpg" alt="Filière Informatique" loading="lazy">
+              <figure data-tsd-source="/src/routes/index.tsx:65:514">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:522">
+                  <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                  <line x1="8" x2="16" y1="21" y2="21"></line>
+                  <line x1="12" x2="12" y1="17" y2="21"></line>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:565">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </figure>
+              <span class="etiquette" data-tsd-source="/src/routes/index.tsx:65:599">Licence</span>
+              <h3 data-tsd-source="/src/routes/index.tsx:65:650">Informatique</h3>
+              <p data-tsd-source="/src/routes/index.tsx:65:674">Algorithmique, programmation, bases de données et développement web.</p>
+              <ul class="infos-filiere" data-tsd-source="/src/routes/index.tsx:65:702">
+                <li data-tsd-source="/src/routes/index.tsx:65:732">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:736">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  Durée : <!-- -->3 ans
+                </li>
+                <li data-tsd-source="/src/routes/index.tsx:65:783">Débouchés : <!-- -->développeur, administrateur de bases de données</li>
+              </ul>
+              <a class="text-link" href="#contact" data-tsd-source="/src/routes/index.tsx:65:828">
+                Voir la filière
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:885">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </article>
+
+            <article class="carte-filiere" data-niveau="licence" data-tsd-source="/src/routes/index.tsx:65:416">
+              <img class="filiere-photo" src="images/filiere-reseaux.jpg" alt="Filière Réseaux et télécommunications" loading="lazy">
+              <figure data-tsd-source="/src/routes/index.tsx:65:514">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-network" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:522">
+                  <rect x="16" y="16" width="6" height="6" rx="1"></rect>
+                  <rect x="2" y="16" width="6" height="6" rx="1"></rect>
+                  <rect x="9" y="2" width="6" height="6" rx="1"></rect>
+                  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path>
+                  <path d="M12 12V8"></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:565">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </figure>
+              <span class="etiquette" data-tsd-source="/src/routes/index.tsx:65:599">Licence</span>
+              <h3 data-tsd-source="/src/routes/index.tsx:65:650">Réseaux et télécommunications</h3>
+              <p data-tsd-source="/src/routes/index.tsx:65:674">Architecture des réseaux, administration système et sécurité.</p>
+              <ul class="infos-filiere" data-tsd-source="/src/routes/index.tsx:65:702">
+                <li data-tsd-source="/src/routes/index.tsx:65:732">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:736">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  Durée : <!-- -->3 ans
+                </li>
+                <li data-tsd-source="/src/routes/index.tsx:65:783">Débouchés : <!-- -->technicien réseau, administrateur système</li>
+              </ul>
+              <a class="text-link" href="#contact" data-tsd-source="/src/routes/index.tsx:65:828">
+                Voir la filière
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:885">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </article>
+
+            <article class="carte-filiere" data-niveau="licence" data-tsd-source="/src/routes/index.tsx:65:416">
+              <img class="filiere-photo" src="images/filiere-gestion.jpg" alt="Filière Gestion et commerce" loading="lazy">
+              <figure data-tsd-source="/src/routes/index.tsx:65:514">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chart-no-axes-combined" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:522">
+                  <path d="M12 16v5"></path>
+                  <path d="M16 14v7"></path>
+                  <path d="M20 10v11"></path>
+                  <path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15"></path>
+                  <path d="M4 18v3"></path>
+                  <path d="M8 14v7"></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:565">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </figure>
+              <span class="etiquette" data-tsd-source="/src/routes/index.tsx:65:599">Licence</span>
+              <h3 data-tsd-source="/src/routes/index.tsx:65:650">Gestion et commerce</h3>
+              <p data-tsd-source="/src/routes/index.tsx:65:674">Comptabilité, marketing, finance et gestion d’entreprise.</p>
+              <ul class="infos-filiere" data-tsd-source="/src/routes/index.tsx:65:702">
+                <li data-tsd-source="/src/routes/index.tsx:65:732">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:736">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  Durée : <!-- -->3 ans
+                </li>
+                <li data-tsd-source="/src/routes/index.tsx:65:783">Débouchés : <!-- -->gestionnaire, comptable, chargé de marketing</li>
+              </ul>
+              <a class="text-link" href="#contact" data-tsd-source="/src/routes/index.tsx:65:828">
+                Voir la filière
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:885">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </article>
+
+            <article class="carte-filiere" data-niveau="master" data-tsd-source="/src/routes/index.tsx:65:416">
+              <img class="filiere-photo" src="images/filiere-cybersecurite.jpg" alt="Master Cybersécurité" loading="lazy">
+              <figure data-tsd-source="/src/routes/index.tsx:65:514">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:522">
+                  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:565">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </figure>
+              <span class="etiquette" data-tsd-source="/src/routes/index.tsx:65:599">Master</span>
+              <h3 data-tsd-source="/src/routes/index.tsx:65:650">Cybersécurité</h3>
+              <p data-tsd-source="/src/routes/index.tsx:65:674">Sécurité des réseaux et des systèmes, cryptographie, détection des attaques et protection des données.</p>
+              <ul class="infos-filiere" data-tsd-source="/src/routes/index.tsx:65:702">
+                <li data-tsd-source="/src/routes/index.tsx:65:732">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:736">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 6v6l4 2"></path>
+                  </svg>
+                  Durée : <!-- -->2 ans
+                </li>
+                <li data-tsd-source="/src/routes/index.tsx:65:783">Débouchés : <!-- -->analyste en cybersécurité, administrateur sécurité, consultant en sécurité</li>
+              </ul>
+              <a class="text-link" href="#contact" data-tsd-source="/src/routes/index.tsx:65:828">
+                Voir la filière
+                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:65:885">
+                  <path d="M7 7h10v10"></path>
+                  <path d="M7 17 17 7"></path>
+                </svg>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
 
 
 
 
-        <section id="informations">
-      <h2>Informations de l'université</h2>
-      <div id="liste-informations">
+      <!-- section plus de contact sur l'université -->
 
-        <article class="carte-info" data-type="conference">
-          <figure>
-            <img src="images/Edtech summit flyer design.jpg" alt="Affiche de l'EdTech Summit 2026" loading="lazy">
-          </figure>
-          <span class="etiquette">Conférence</span>
-          <time datetime="2026-08-24">24 août 2026</time>
-          <h3>EdTech Summit 2026</h3>
-          <p>Rethinking the Context of Edtech : une journée de conférences avec quatre intervenants, de 9h à 17h.</p>
-          <p class="lieu">Lieu : Wyatt Auditorium</p>
-          <a href="#">Voir les détails</a>
-        </article>
+      <section id="contact" class="section-shell" data-tsd-source="/src/routes/index.tsx:67:7">
+        <div class="section-heading" data-tsd-source="/src/routes/index.tsx:67:55">
+          <div data-tsd-source="/src/routes/index.tsx:67:88">
+            <span class="surtitre" data-tsd-source="/src/routes/index.tsx:67:93">RESTONS EN CONTACT</span>
+            <h2 data-tsd-source="/src/routes/index.tsx:67:145">Nous contacter</h2>
+          </div>
+        </div>
+        <div id="contenu-contact" data-tsd-source="/src/routes/index.tsx:67:180">
+          <address id="coordonnees" data-tsd-source="/src/routes/index.tsx:67:206">
+            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap contact-mark" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:232">
+              <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path>
+              <path d="M22 10v6"></path>
+              <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path>
+            </svg>
+            <p id="adresse-univ" data-tsd-source="/src/routes/index.tsx:67:301">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:322">
+                <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              BP 1234, campus universitaire TOYK
+            </p>
+            <p data-tsd-source="/src/routes/index.tsx:67:370">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:373">
+                <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path>
+              </svg>
+              <a id="tel-univ" href="tel:+2250702084704" data-tsd-source="/src/routes/index.tsx:67:381">+225 07 02 08 47 04</a>
+            </p>
+            <p data-tsd-source="/src/routes/index.tsx:67:451">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:454">
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              </svg>
+              <a id="email-univ" href="mailto:contact@toyk.edu" data-tsd-source="/src/routes/index.tsx:67:461">contact@toyk.edu</a>
+            </p>
+            <p data-tsd-source="/src/routes/index.tsx:67:535">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:538">
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                <path d="M3 10h18"></path>
+                <path d="M8 14h.01"></path>
+                <path d="M12 14h.01"></path>
+                <path d="M16 14h.01"></path>
+                <path d="M8 18h.01"></path>
+                <path d="M12 18h.01"></path>
+                <path d="M16 18h.01"></path>
+              </svg>
+              <span id="horaires-univ" data-tsd-source="/src/routes/index.tsx:67:553">Du lundi au vendredi, de 8h à 17h</span>
+            </p>
+          </address>
+          <form id="form-contact" data-tsd-source="/src/routes/index.tsx:67:632">
+            <div class="form-row" data-tsd-source="/src/routes/index.tsx:67:1048">
+              <div data-tsd-source="/src/routes/index.tsx:67:1074">
+                <label for="nom" data-tsd-source="/src/routes/index.tsx:67:1079">Nom</label>
+                <input type="text" id="nom" required="" autocomplete="name" data-tsd-source="/src/routes/index.tsx:67:1111" name="nom">
+              </div>
+              <div data-tsd-source="/src/routes/index.tsx:67:1187">
+                <label for="email" data-tsd-source="/src/routes/index.tsx:67:1192">Email</label>
+                <input type="email" id="email" required="" autocomplete="email" data-tsd-source="/src/routes/index.tsx:67:1228" name="email">
+              </div>
+            </div>
+            <label for="sujet" data-tsd-source="/src/routes/index.tsx:67:1316">Sujet</label>
+            <input type="text" id="sujet" required="" data-tsd-source="/src/routes/index.tsx:67:1352" name="sujet">
+            <label for="message" data-tsd-source="/src/routes/index.tsx:67:1405">Message</label>
+            <textarea id="message" name="message" rows="4" required="" data-tsd-source="/src/routes/index.tsx:67:1445"></textarea>
+            <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-primary text-primary-foreground shadow hover:bg-primary/90 h-9 px-4 py-2 bouton contact-submit" type="submit" data-tsd-source="/src/routes/index.tsx:67:1502">
+              Envoyer
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:67:1566">
+                <path d="M7 7h10v10"></path>
+                <path d="M7 17 17 7"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </section>
 
-
-
-
-        <article class="carte-info" data-type="exposition">
-          <figure>
-            <img src="images/Modern Tech Expo 2026 Poster Design _ Glassmorphism & Gradient Aesthetic (1).jpg" alt="Affiche de la Tech Expo 2026" loading="lazy">
-          </figure>
-          <span class="etiquette">Exposition</span>
-          <time datetime="2026-04-28">28 et 29 avril 2026</time>
-          <h3>Tech Expo 2026</h3>
-          <p>Deux jours d'exposition technologique avec plus de 8 projets présentés.</p>
-          <p class="lieu">Lieu : salle de conférence</p>
-          <a href="#">Voir les détails</a>
-        </article>
-
-
-
-        <article class="carte-info" data-type="hackathon">
-          <figure>
-            <img src="images/Flyer.jpg" alt="Affiche du Math Hackathon" loading="lazy">
-          </figure>
-          <span class="etiquette">Hackathon</span>
-          <time datetime="2025-08-06">6 août 2025</time>
-          <h3>Math Hackathon</h3>
-          <p>Un concours de mathématiques en ligne ouvert à tous, avec un prix de 10k pour le gagnant.</p>
-          <p class="lieu">Lieu : en ligne</p>
-          <a href="#">Voir les détails</a>
-        </article>
-
-      </div>
-    </section>
-
-
- <!-- les differente filiere de l'université  -->
-        <section id="filieres">
-      <h2>Les filières de l'université</h2>
-      <p id="intro-filieres">Découvrez les filières proposées par l'université TOYK.</p>
-
-      <div id="liste-filieres">
-
-        <article class="carte-filiere" data-niveau="licence">
-          <figure>
-            <img src="images/filiere-informatique.jpg" alt="Filière Informatique" loading="lazy">
-          </figure>
-          <span class="etiquette">Licence</span>
-          <h3>Informatique</h3>
-          <p>Algorithmique, programmation, bases de données et développement web.</p>
-          <ul class="infos-filiere">
-            <li>Durée : 3 ans</li>
-            <li>Débouchés : développeur, administrateur de bases de données</li>
-          </ul>
-          <a href="#">Voir la filière</a>
-        </article>
-
-        <article class="carte-filiere" data-niveau="licence">
-          <figure>
-            <img src="images/filiere-reseaux.jpg" alt="Filière Réseaux et télécommunications" loading="lazy">
-          </figure>
-          <span class="etiquette">Licence</span>
-          <h3>Réseaux et télécommunications</h3>
-          <p>Architecture des réseaux, administration système et sécurité.</p>
-          <ul class="infos-filiere">
-            <li>Durée : 3 ans</li>
-            <li>Débouchés : technicien réseau, administrateur système</li>
-          </ul>
-          <a href="#">Voir la filière</a>
-        </article>
-
-        <article class="carte-filiere" data-niveau="licence">
-          <figure>
-            <img src="images/filiere-gestion.jpg" alt="Filière Gestion" loading="lazy">
-          </figure>
-          <span class="etiquette">Licence</span>
-          <h3>Gestion et commerce</h3>
-          <p>Comptabilité, marketing, finance et management d'entreprise.</p>
-          <ul class="infos-filiere">
-            <li>Durée : 3 ans</li>
-            <li>Débouchés : gestionnaire, comptable, chargé de marketing</li>
-          </ul>
-          <a href="#">Voir la filière</a>
-        </article>
-
-               <article class="carte-filiere" data-niveau="master">
-          <figure>
-            <img src="images/filiere-cybersecurite.jpg" alt="Master Cybersécurité" loading="lazy">
-          </figure>
-          <span class="etiquette">Master</span>
-          <h3>Cybersécurité</h3>
-          <p>Sécurité des réseaux et des systèmes, cryptographie, détection des attaques et protection des données.</p>
-          <ul class="infos-filiere">
-            <li>Durée : 2 ans</li>
-            <li>Débouchés : analyste en cybersécurité, administrateur sécurité, consultant en sécurité</li>
-          </ul>
-          <a href="#">Voir la filière</a>
-        </article>
-
-      </div>
-    </section>
-
-<!-- section de prise  contacte avec 'université ' -->
-        <section id="contact">
-      <h2>Nous contacter</h2>
-      <div id="contenu-contact">
-        <address id="coordonnees">
-          <p id="adresse-univ">Adresse : BP 1234, campus universitaire TOYK</p>
-          <p>Téléphone : <span id="tel-univ">+225 07 02 08 47 04</span></p>
-          <p>Email : <a id="email-univ" href="mailto:contact@toyk.edu">contact@toyk.edu</a></p>
-          <p>Horaires : <span id="horaires-univ">du lundi au vendredi, de 8h à 17h</span></p>
-        </address>
-
-        <form id="form-contact" action="#" method="post">
-          <label for="nom">Nom</label>
-          <input type="text" id="nom" name="nom" required>
-
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
-
-          <label for="sujet">Sujet</label>
-          <input type="text" id="sujet" name="sujet" required>
-
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required></textarea>
-
-          <button type="submit">Envoyer</button>
-        </form>
-      </div>
-    </section>
-
-  </main>
+    </main>
 
 
-    <footer id="pied">
-    <p>&copy; 2026 Université TOYK. Tous droits réservés.</p>
-    <ul id="reseaux-sociaux">
-      <li><a href="#">Facebook</a></li>
-      <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">Instagram</a></li>
-    </ul>
-    <p><a href="#entete">Retour en haut</a></p>
-  </footer>
+    <!-- le footer de la page -->
+    <footer id="pied" data-tsd-source="/src/routes/index.tsx:69:5">
+      <a href="#accueil" class="logo" data-tsd-source="/src/routes/index.tsx:69:23">
+        <span class="logo-image" data-tsd-source="/src/routes/index.tsx:69:59">
+          <img src="images/logo%20toyk%20vert.png" alt="Logo TOYK" data-tsd-source="/src/routes/index.tsx:69:88">
+        </span>
+        <span data-tsd-source="/src/routes/index.tsx:69:133">Université <strong data-tsd-source="/src/routes/index.tsx:69:150">TOYK</strong></span>
+      </a>
+      <p data-tsd-source="/src/routes/index.tsx:69:182">© 2026 Université TOYK. Tous droits réservés.</p>
+      <a class="back-top" href="#entete" data-tsd-source="/src/routes/index.tsx:69:234">
+        Retour en haut
+        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true" data-tsd-source="/src/routes/index.tsx:69:288">
+          <path d="M7 7h10v10"></path>
+          <path d="M7 17 17 7"></path>
+        </svg>
+      </a>
+    </footer>
+
+  </div>
 </body>
 </html>
