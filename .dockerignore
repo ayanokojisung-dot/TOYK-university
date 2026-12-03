@@ -1,0 +1,11 @@
+.git/
+.github/
+.gitignore
+Dockerfile
+.dockerignore
+ci.txt
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

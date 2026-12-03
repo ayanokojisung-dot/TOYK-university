@@ -29,3 +29,14 @@ jobs:
 
       - name: Vérifier la syntaxe JavaScript
         run: node --check script.js
+
+  build:
+    name: Construire l’image Docker
+    runs-on: ubuntu-latest
+    needs: syntax
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Construire l’image
+        run: docker build --tag toyk-university:${{ github.sha }} .
