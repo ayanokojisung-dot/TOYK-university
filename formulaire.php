@@ -478,6 +478,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
 
         e.preventDefault();
+        localStorage.setItem("inscrit", "oui");
         succesPrenom.textContent = prenom;
         succesLien.href = PAGE_SUIVANTE;
         this.querySelector("button[type=submit]").disabled = true;

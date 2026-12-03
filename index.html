@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (localStorage.getItem("inscrit") !== "oui") location.replace("formulaire.php");
+  </script>
   <title>Université TOYK — Informations et filières</title>
   <meta name="description" content="Informations, événements et filières de l’université TOYK.">
   <link rel="icon" type="image/png" href="images/favicon.png">
