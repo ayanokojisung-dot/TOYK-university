@@ -12,13 +12,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $id_permanent = strtoupper($id_permanent);
 
-    if (!preg_match('/^[A-Z]{4}[0-9]{8}$/', $id_permanent)) {
+    if ($nom === "" || $prenom === "") {
+        $erreur = "Veuillez renseigner votre nom et votre prénom.";
+    } elseif (!preg_match('/^[A-Z]{4}[0-9]{8}$/', $id_permanent)) {
         $erreur = "Format invalide. L'ID permanent doit contenir 4 lettres suivies de 8 chiffres, par exemple KOUK30072005.";
     } else {
-        $message = "Succès ! Nom : " . htmlspecialchars($nom) .
-            " - Prénom : " . htmlspecialchars($prenom) .
-            " - ID Permanent : " . htmlspecialchars($id_permanent) .
-            " - Vous êtes enregistré.";
+        header("Location: index.html");
+        exit;
     }
 }
 ?>
@@ -140,6 +140,82 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             .cote { border-right: 0; border-bottom: 6px solid var(--rouge); padding: 1.5rem; }
             .cote h2 { font-size: 1.4rem; }
         }
+
+        /* Modale de succès */
+        .succes:not(.alerte) {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: grid;
+            place-items: center;
+            padding: 1.5rem;
+            background: rgba(11, 23, 54, .75);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s, visibility .3s;
+        }
+        .succes:not(.alerte).visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .succes-boite {
+            background: #fff;
+            border-radius: 14px;
+            padding: 2rem 2.2rem;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            border-top: 6px solid var(--rouge);
+            transform: scale(.9);
+            transition: transform .35s cubic-bezier(.2, 1.2, .3, 1);
+        }
+        .succes:not(.alerte).visible .succes-boite { transform: scale(1); }
+        .succes-icone { width: 76px; height: 76px; margin-bottom: 1rem; }
+        .succes-icone circle { fill: var(--bleu); }
+        .succes-icone path {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 0;
+        }
+        .succes:not(.alerte).visible .succes-icone path { animation: trace .5s .3s ease-out backwards; }
+        @keyframes trace { from { stroke-dashoffset: 48; } }
+        .succes-boite h2 { color: var(--bleu); font-size: 1.4rem; margin-bottom: .4rem; }
+        .succes-boite p { color: var(--muted); font-size: .95rem; line-height: 1.45; }
+        .succes-barre { height: 5px; background: var(--bleu-clair); border-radius: 3px; margin-top: 1.2rem; overflow: hidden; }
+        .succes-barre span {
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: var(--rouge);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+        .succes:not(.alerte).visible .succes-barre span { animation: remplir 2.5s linear forwards; }
+        @keyframes remplir { to { transform: scaleX(1); } }
+        .succes-boite a {
+            display: inline-block;
+            margin-top: .8rem;
+            font-size: .9rem;
+            color: var(--bleu);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .succes-boite a:hover { color: var(--rouge); text-decoration: underline; }
+        .succes-boite a:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 4px; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .succes:not(.alerte),
+            .succes-boite { transition: none; }
+            .succes:not(.alerte).visible .succes-icone path { animation: none; }
+            .succes:not(.alerte).visible .succes-barre span {
+                animation: none;
+                transform: scaleX(1);
+            }
+        }
     </style>
 </head>
 <body>
@@ -179,6 +255,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <?php endif; ?>
         </form>
     </main>
+</div>
+
+<div class="succes" id="succes" role="status" aria-live="polite">
+    <div class="succes-boite">
+        <svg class="succes-icone" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="38"/>
+            <path d="M24 41 l11 11 l21 -23"/>
+        </svg>
+        <h2>Connexion réussie !</h2>
+        <p>Bienvenue <strong id="succes-prenom"></strong>. Vous allez être redirigé vers la page d'informations.</p>
+        <div class="succes-barre"><span></span></div>
+        <a href="index.html" id="succes-lien">Y aller maintenant</a>
+    </div>
 </div>
 
 <script>
@@ -346,6 +435,56 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (panneau) bullesFlottantes(panneau);
         cascade();
         document.querySelectorAll(CONFIG.bouton).forEach(refletBouton);
+    });
+})();
+</script>
+<script>
+(function () {
+    "use strict";
+
+    var PAGE_SUIVANTE = "index.html";
+    var DELAI = 2500;
+
+    var form = document.querySelector(".formulaire form");
+    var nomInput = document.getElementById("nom");
+    var prenomInput = document.getElementById("prenom");
+    var idInput = document.getElementById("id_permanent");
+    var succes = document.getElementById("succes");
+    var succesPrenom = document.getElementById("succes-prenom");
+    var succesLien = document.getElementById("succes-lien");
+
+    [nomInput, prenomInput].forEach(function (input) {
+        input.addEventListener("input", function () {
+            input.setCustomValidity("");
+        });
+    });
+
+    form.addEventListener("submit", function (e) {
+        var nom = nomInput.value.trim();
+        var prenom = prenomInput.value.trim();
+        idInput.value = idInput.value.trim().toUpperCase();
+
+        if (nom === "") {
+            e.preventDefault();
+            nomInput.setCustomValidity("Veuillez renseigner votre nom.");
+            nomInput.reportValidity();
+            return;
+        }
+        if (prenom === "") {
+            e.preventDefault();
+            prenomInput.setCustomValidity("Veuillez renseigner votre prénom.");
+            prenomInput.reportValidity();
+            return;
+        }
+
+        e.preventDefault();
+        succesPrenom.textContent = prenom;
+        succesLien.href = PAGE_SUIVANTE;
+        this.querySelector("button[type=submit]").disabled = true;
+        succes.classList.add("visible");
+        setTimeout(function () {
+            window.location.href = PAGE_SUIVANTE;
+        }, DELAI);
     });
 })();
 </script>
