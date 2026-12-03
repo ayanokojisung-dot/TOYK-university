@@ -181,5 +181,124 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </main>
 </div>
 
+<script>
+(function () {
+    "use strict";
+
+    var CONFIG = {
+        carte: ".page",
+        bouton: "button[type=submit]",
+        cascade: [".formulaire h1", ".formulaire form > *"],
+        couleurs: ["#1e3a8a", "#5b7bd8", "#7b1e2b", "#b23a4d", "#1e3a8a"],
+        epaisseurBordure: 3,
+        dureeTour: 6000,
+        delaiDebutCascade: 300,
+        pasCascade: 80,
+        intervalleReflet: 3500
+    };
+
+    var reduit = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduit) return;
+
+    function pret(fn) {
+        if (document.readyState !== "loading") fn();
+        else document.addEventListener("DOMContentLoaded", fn);
+    }
+
+    function entreeCarte(carte) {
+        carte.animate(
+            [
+                { opacity: 0, transform: "translateY(24px) scale(.97)" },
+                { opacity: 1, transform: "none" }
+            ],
+            { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }
+        );
+    }
+
+    function bordureRotative(carte) {
+        var fond = getComputedStyle(carte).backgroundColor;
+        if (fond === "rgba(0, 0, 0, 0)" || fond === "transparent") fond = "#fff";
+
+        carte.style.border = CONFIG.epaisseurBordure + "px solid transparent";
+        carte.style.backgroundClip = "padding-box, border-box";
+        carte.style.backgroundOrigin = "padding-box, border-box";
+
+        var degrade = "conic-gradient(from var(--angle, 0deg), " +
+            CONFIG.couleurs.join(", ") + ")";
+        carte.style.background =
+            "linear-gradient(" + fond + ", " + fond + ") padding-box, " +
+            degrade + " border-box";
+
+        var debut = null;
+        function tourner(t) {
+            if (debut === null) debut = t;
+            var angle = ((t - debut) / CONFIG.dureeTour) * 360 % 360;
+            carte.style.setProperty("--angle", angle.toFixed(1) + "deg");
+            requestAnimationFrame(tourner);
+        }
+        requestAnimationFrame(tourner);
+    }
+
+    function cascade() {
+        var elements = [];
+        CONFIG.cascade.forEach(function (sel) {
+            document.querySelectorAll(sel).forEach(function (el) {
+                if (elements.indexOf(el) === -1) elements.push(el);
+            });
+        });
+        elements.forEach(function (el, i) {
+            el.animate(
+                [
+                    { opacity: 0, transform: "translateX(-16px)" },
+                    { opacity: 1, transform: "none" }
+                ],
+                {
+                    duration: 500,
+                    delay: CONFIG.delaiDebutCascade + i * CONFIG.pasCascade,
+                    easing: "ease-out",
+                    fill: "backwards"
+                }
+            );
+        });
+    }
+
+    function refletBouton(bouton) {
+        bouton.style.position = "relative";
+        bouton.style.overflow = "hidden";
+
+        var reflet = document.createElement("span");
+        reflet.setAttribute("aria-hidden", "true");
+        reflet.style.cssText =
+            "position:absolute;top:0;left:0;width:50%;height:100%;" +
+            "pointer-events:none;" +
+            "background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);";
+        bouton.appendChild(reflet);
+
+        reflet.animate(
+            [
+                { transform: "translateX(-160%) skewX(-20deg)", offset: 0 },
+                { transform: "translateX(-160%) skewX(-20deg)", offset: 0.55 },
+                { transform: "translateX(280%) skewX(-20deg)", offset: 1 }
+            ],
+            {
+                duration: CONFIG.intervalleReflet,
+                iterations: Infinity,
+                easing: "ease-in-out"
+            }
+        );
+    }
+
+    pret(function () {
+        var carte = document.querySelector(CONFIG.carte);
+        if (carte) {
+            entreeCarte(carte);
+            bordureRotative(carte);
+        }
+        cascade();
+        document.querySelectorAll(CONFIG.bouton).forEach(refletBouton);
+    });
+})();
+</script>
 </body>
 </html>
