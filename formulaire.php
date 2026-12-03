@@ -31,14 +31,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Page de connexion</title>
     <style>
         :root {
-            --bleu: #1e3a8a;
-            --bleu-fonce: #0b1736;
-            --bleu-clair: #d6dcee;
-            --rouge: #7b1e2b;
-            --rouge-fonce: #5a1420;
-            --ink: #0f172a;
-            --muted: #64748b;
-            --line: #cbd5e1;
+            --vert: #2b4f41;
+            --vert-fonce: #1b3329;
+            --vert-clair: #e4eadb;
+            --lime: #cce079;
+            --lime-fonce: #b9d05a;
+            --ink: #16251e;
+            --muted: #5f6f66;
+            --line: #cfd8cc;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -47,7 +47,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: grid;
             place-items: center;
             padding: 1.5rem;
-            background: var(--bleu-clair);
+            background: var(--vert-fonce);
             color: var(--ink);
         }
 
@@ -59,25 +59,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             background: #fff;
             border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(11, 23, 54, .3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
         }
 
-        /* Panneau gauche bleu avec liseré rouge */
+        /* Panneau gauche vert avec liseré lime */
         .cote {
-            background: linear-gradient(160deg, var(--bleu), var(--bleu-fonce));
+            background: linear-gradient(160deg, var(--vert), var(--vert-fonce));
             color: #fff;
             padding: 2.5rem 2rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            border-right: 6px solid var(--rouge);
+            border-right: 6px solid var(--lime);
         }
         .cote h2 { font-size: 1.8rem; line-height: 1.2; margin-bottom: 1rem; }
         .cote p { opacity: .9; line-height: 1.5; }
 
         /* Formulaire */
         .formulaire { padding: 2.5rem 2rem; }
-        .formulaire h1 { font-size: 1.5rem; color: var(--bleu); margin-bottom: 1.5rem; }
+        .formulaire h1 { font-size: 1.5rem; color: var(--vert); margin-bottom: 1.5rem; }
         .champ { margin-bottom: 1rem; }
         label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
         .hint { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .35rem; }
@@ -91,13 +91,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 8px;
         }
         input:focus-visible {
-            outline: 2px solid var(--bleu);
+            outline: 2px solid var(--vert);
             outline-offset: 1px;
-            border-color: var(--bleu);
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, .2);
+            border-color: var(--vert);
+            box-shadow: 0 0 0 3px rgba(43, 79, 65, .25);
         }
         input:user-invalid {
-            border-color: var(--rouge);
+            border-color: var(--lime);
         }
 
         button[type="submit"] {
@@ -107,14 +107,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             margin-top: .4rem;
             font: inherit;
             font-weight: 700;
-            color: #fff;
-            background: var(--rouge);
+            color: var(--vert-fonce);
+            background: var(--lime);
             border: 0;
             border-radius: 8px;
             cursor: pointer;
         }
-        button[type="submit"]:hover { background: var(--rouge-fonce); }
-        button[type="submit"]:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+        button[type="submit"]:hover { background: var(--lime-fonce); }
+        button[type="submit"]:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; }
 
         .alerte {
             margin-top: 1rem;
@@ -124,20 +124,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             line-height: 1.45;
         }
         .alerte.erreur {
-            background: #fdf2f4;
-            color: var(--rouge-fonce);
-            border: 1px solid #f5c2c7;
+            background: #fef2f2;
+            color: #7f1d1d;
+            border: 1px solid #fecaca;
         }
         .alerte.succes {
-            background: #eef2ff;
-            color: var(--bleu-fonce);
-            border: 1px solid #c7d2fe;
+            background: var(--vert-clair);
+            color: var(--vert-fonce);
+            border: 1px solid var(--line);
         }
 
         /* Mobile : le panneau passe au-dessus */
         @media (max-width: 700px) {
             .page { grid-template-columns: 1fr; }
-            .cote { border-right: 0; border-bottom: 6px solid var(--rouge); padding: 1.5rem; }
+            .cote { border-right: 0; border-bottom: 6px solid var(--lime); padding: 1.5rem; }
             .cote h2 { font-size: 1.4rem; }
         }
 
@@ -149,7 +149,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: grid;
             place-items: center;
             padding: 1.5rem;
-            background: rgba(11, 23, 54, .75);
+            background: rgba(14, 28, 22, .8);
             opacity: 0;
             visibility: hidden;
             transition: opacity .3s, visibility .3s;
@@ -165,13 +165,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             max-width: 380px;
             width: 100%;
             text-align: center;
-            border-top: 6px solid var(--rouge);
+            border-top: 6px solid var(--lime);
             transform: scale(.9);
             transition: transform .35s cubic-bezier(.2, 1.2, .3, 1);
         }
         .succes:not(.alerte).visible .succes-boite { transform: scale(1); }
         .succes-icone { width: 76px; height: 76px; margin-bottom: 1rem; }
-        .succes-icone circle { fill: var(--bleu); }
+        .succes-icone circle { fill: var(--vert); }
         .succes-icone path {
             fill: none;
             stroke: #fff;
@@ -183,14 +183,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         .succes:not(.alerte).visible .succes-icone path { animation: trace .5s .3s ease-out backwards; }
         @keyframes trace { from { stroke-dashoffset: 48; } }
-        .succes-boite h2 { color: var(--bleu); font-size: 1.4rem; margin-bottom: .4rem; }
+        .succes-boite h2 { color: var(--vert); font-size: 1.4rem; margin-bottom: .4rem; }
         .succes-boite p { color: var(--muted); font-size: .95rem; line-height: 1.45; }
-        .succes-barre { height: 5px; background: var(--bleu-clair); border-radius: 3px; margin-top: 1.2rem; overflow: hidden; }
+        .succes-barre { height: 5px; background: var(--vert-clair); border-radius: 3px; margin-top: 1.2rem; overflow: hidden; }
         .succes-barre span {
             display: block;
             height: 100%;
             width: 100%;
-            background: var(--rouge);
+            background: var(--vert);
             transform: scaleX(0);
             transform-origin: left;
         }
@@ -200,12 +200,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: inline-block;
             margin-top: .8rem;
             font-size: .9rem;
-            color: var(--bleu);
+            color: var(--vert);
             font-weight: 600;
             text-decoration: none;
         }
-        .succes-boite a:hover { color: var(--rouge); text-decoration: underline; }
-        .succes-boite a:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 4px; }
+        .succes-boite a:hover { color: var(--vert-fonce); text-decoration: underline; }
+        .succes-boite a:focus-visible { outline: 3px solid var(--vert); outline-offset: 2px; border-radius: 4px; }
 
         @media (prefers-reduced-motion: reduce) {
             .succes:not(.alerte),
@@ -278,7 +278,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         carte: ".page",
         bouton: "button[type=submit]",
         cascade: [".formulaire h1", ".formulaire form > *"],
-        couleurs: ["#1e3a8a", "#5b7bd8", "#7b1e2b", "#b23a4d", "#1e3a8a"],
+        couleurs: ["#2b4f41", "#5f8a74", "#cce079", "#e3f0a8", "#2b4f41"],
         epaisseurBordure: 3,
         dureeTour: 6000,
         delaiDebutCascade: 300,
@@ -402,7 +402,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 "position:absolute;border-radius:50%;pointer-events:none;z-index:0;" +
                 "width:" + b.taille + "px;height:" + b.taille + "px;" +
                 "background:rgba(255,255,255,.14);" +
-                "border:2px solid rgba(178,58,77,.85);";
+                "border:2px solid rgba(204,224,121,.85);";
             ["haut:top", "bas:bottom", "gauche:left", "droite:right"].forEach(function (c) {
                 var paire = c.split(":");
                 if (b[paire[0]]) bulle.style[paire[1]] = b[paire[0]];
