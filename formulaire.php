@@ -166,7 +166,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="champ">
                 <label for="id_permanent">ID Permanent</label>
                 <span id="id-hint" class="hint">4 lettres suivies de 8 chiffres (ex. KOUK30072005).</span>
-                <input type="text" id="id_permanent" name="id_permanent" aria-describedby="id-hint" required pattern="[A-Za-z]{4}[0-9]{8}" maxlength="12" placeholder="KOUK30072005" autocorrect="off" autocapitalize="characters" spellcheck="false" value="<?= htmlspecialchars($id_permanent) ?>">
+                <input type="text" id="id_permanent" name="id_permanent" aria-describedby="id-hint" required pattern="[A-Za-z]{4}[0-9]{8}" maxlength="12" placeholder="KOUK30072005" autocorrect="off" autocapitalize="characters" spellcheck="false" value="<?= htmlspecialchars($id_permanent) ?>"><br><br>
             </div>
 
             <button type="submit">Envoyer</button>
@@ -194,7 +194,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         dureeTour: 6000,
         delaiDebutCascade: 300,
         pasCascade: 80,
-        intervalleReflet: 3500
+        intervalleReflet: 3500,
+        panneau: ".cote",
+        bulles: [
+            { taille: 120, haut: "-30px", droite: "-30px", duree: 9000, decalage: 0 },
+            { taille: 70, bas: "40px", gauche: "20px", duree: 7000, decalage: -2000 },
+            { taille: 40, bas: "-10px", droite: "40px", duree: 11000, decalage: -5000 }
+        ]
     };
 
     var reduit = window.matchMedia &&
@@ -289,12 +295,55 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         );
     }
 
+    function bullesFlottantes(panneau) {
+        if (getComputedStyle(panneau).position === "static") {
+            panneau.style.position = "relative";
+        }
+        panneau.style.overflow = "hidden";
+
+        Array.prototype.forEach.call(panneau.children, function (el) {
+            el.style.position = el.style.position || "relative";
+            el.style.zIndex = "1";
+        });
+
+        CONFIG.bulles.forEach(function (b) {
+            var bulle = document.createElement("span");
+            bulle.setAttribute("aria-hidden", "true");
+            bulle.style.cssText =
+                "position:absolute;border-radius:50%;pointer-events:none;z-index:0;" +
+                "width:" + b.taille + "px;height:" + b.taille + "px;" +
+                "background:rgba(255,255,255,.14);" +
+                "border:2px solid rgba(178,58,77,.85);";
+            ["haut:top", "bas:bottom", "gauche:left", "droite:right"].forEach(function (c) {
+                var paire = c.split(":");
+                if (b[paire[0]]) bulle.style[paire[1]] = b[paire[0]];
+            });
+            panneau.insertBefore(bulle, panneau.firstChild);
+
+            bulle.animate(
+                [
+                    { transform: "translateY(0) rotate(0deg)" },
+                    { transform: "translateY(-22px) rotate(15deg)" },
+                    { transform: "translateY(0) rotate(0deg)" }
+                ],
+                {
+                    duration: b.duree,
+                    delay: b.decalage,
+                    iterations: Infinity,
+                    easing: "ease-in-out"
+                }
+            );
+        });
+    }
+
     pret(function () {
         var carte = document.querySelector(CONFIG.carte);
         if (carte) {
             entreeCarte(carte);
             bordureRotative(carte);
         }
+        var panneau = document.querySelector(CONFIG.panneau);
+        if (panneau) bullesFlottantes(panneau);
         cascade();
         document.querySelectorAll(CONFIG.bouton).forEach(refletBouton);
     });
